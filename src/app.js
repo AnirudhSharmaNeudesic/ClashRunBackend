@@ -1,0 +1,12 @@
+import express from 'express';
+import cors from 'cors';
+import route from './routes/routes.js';
+import userRouter from './routes/user.js';
+import { connectDB } from './config/dbConfig.js';   
+export const app = express();
+await connectDB();
+app.use('/api', route);
+app.use('/api', userRouter);
+app.use(cors());
+app.use(express.json());
+export default app;

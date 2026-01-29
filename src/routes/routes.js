@@ -1,0 +1,9 @@
+import express from 'express';
+import { healthCheck } from '../controllers/health.js';
+const route = express.Router();
+
+
+route.get('/health', healthCheck);
+
+
+export default route;
